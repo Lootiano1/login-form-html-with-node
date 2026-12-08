@@ -154,4 +154,8 @@ vite.config.ts.timestamp-*
 # Nx (https://nx.dev/)
 .nx/cache
 .nx/workspace-data
+<<<<<<< HEAD
 .nx/migrate-runs
+=======
+.nx/migrate-runs
+>>>>>>> e396366bc363cb98ff318851175cfaffec79a571
