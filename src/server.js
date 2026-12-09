@@ -8,6 +8,7 @@ const PORT = 3000
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 
+// Schema para criar a tabela no banco
 const contactSchema = new mongoose.Schema(
     {
         name: { type: String, required: true, trim: true },
@@ -16,8 +17,10 @@ const contactSchema = new mongoose.Schema(
     { timestamps: { createdAt: "createdAt", updatedAt: "updatedAt" } }
 );
 
+
 const contact = mongoose.model('Contact', contactSchema);
 
+// Cadastro de usuário no banco
 app.post('/enviar', async (req, res) => {
     try {
         const name = req.body.name?.trim();
@@ -29,32 +32,32 @@ app.post('/enviar', async (req, res) => {
 
         const newContact = await contact.create({ name, email })
 
-        return res.status(201).json({
-            message: "Salvo no MongoDB!",
-            register: newContact,
-        });
+        return res.status(201).send(`
+            <h2>Dados recebidos com sucesso!</h2>
+            <p><strong>Nome:</strong> ${name}</p>
+            <p><strong>E-mail:</strong> ${email}</p>
+            <a  href="javascript:history.back()">Voltar</a>    
+        `)
     } catch (err) {
         if (err.name === "ValidationError") {
             return res.status(400).json({ erro: err.message });
         }
         console.error("Error ao inserir no MongoDB:", err)
     }
-    // const { name, email } = req.body;
 
-    // console.table(req.body);
-
-    // res.send(`
-    //     <h2>Dados recebidos com sucesso!</h2>
-    //     <p><strong>Nome:</strong> ${name}</p>
-    //     <p><strong>E-mail:</strong> ${email}</p>
-    //     <a  href="javascript:history.back()">Voltar</a>    
-    // `)
+    res.send(`
+        <h2>Dados recebidos com sucesso!</h2>
+        <p><strong>Nome:</strong> ${name}</p>
+        <p><strong>E-mail:</strong> ${email}</p>
+        <a  href="javascript:history.back()">Voltar</a>    
+    `)
 })
 
+// ConnectionString do Banco
 async function StartServer() {
     await mongoose.connect(process.env.MONGODB_URI);
-    console.log("Conectado com MongoDB");
-    app.listen(PORT, () => console.log(`Servidor rodando em http://localhost:${PORT}`))
+    console.log("MongoDB: Connected");
+    app.listen(PORT, () => console.log(`Server is running: http://localhost:${PORT}`))
 }
 
 StartServer().catch((err) => {
