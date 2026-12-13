@@ -3,20 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
     <title>Formulário de usuário</title>
 </head>
 <body>
-    <h1>Cadastro de Usuário</h1>
-    <form action="http://localhost:3000/enviar" method="post">
-        <label for="name">Nome:</label>
-        <input type="text" id="name" name="name" required>
-        <br /> <br />
+    <div class="form-container">
+        <h1>Cadastro de Usuário</h1>
+        <p class="subtitle">Preencha os campos abaixo para continuar</p>
+        <form action="http://localhost:3000/enviar" method="post">
+            <div class="input-group">
+                <label for="name">Nome:</label>
+                <input type="text" id="name" name="name" placeholder="Digite seu nome" required>
+            </div>
 
-        <label for="email">E-mail:</label>
-        <input type="email" id="email" name="email" required >
-        <br /><br />
+            <div class="input-group">
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" placeholder="exemplo@email.com" required >
+            </div>
 
-        <button type="submit">Enviar</button>
-    </form>
+            <button type="submit">Enviar cadastro</button>
+        </form>
+    </div>
 </body>
 </html>
