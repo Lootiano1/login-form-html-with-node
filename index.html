@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
     <title>Formulário de usuário</title>
 </head>
 <body>
     <div class="form-container">
         <h1>Cadastro de Usuário</h1>
         <p class="subtitle">Preencha os campos abaixo para continuar</p>
-        <form action="http://localhost:3000/enviar" method="post">
+        <form id="registerForm">
             <div class="input-group">
                 <label for="name">Nome:</label>
                 <input type="text" id="name" name="name" placeholder="Digite seu nome" required>
@@ -21,7 +22,13 @@
                 <input type="email" id="email" name="email" placeholder="exemplo@email.com" required >
             </div>
 
-            <button type="submit">Enviar cadastro</button>
+            <div id="input-group" id="codeGroup" style="display: none;">
+                <label for="code">Código de verificação</label>
+                <input type="text" name="code" id="code" placeholder="Digite o código de 6 dígitos" maxlength="6">
+            </div>
+
+            <button type="submit" id="submitBtn">Enviar código</button>
+            <p class="status-msg" id="statusMsg"></p>
         </form>
     </div>
 </body>
